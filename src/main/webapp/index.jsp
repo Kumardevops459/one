@@ -63,7 +63,7 @@ html[data-theme="dark"] .toast{background:#f0f2f4;color:#171a20}
 </style>
 </head>
 <body>
-<div class="announcement sale-announcement" role="region" aria-label="Special offer"><span class="sale-pill">LIMITED-TIME OFFER</span><strong>50% OFF YOUR PURCHASE</strong><span>Use code <b>HALFOFF</b> at checkout</span><a href="#products">SHOP THE SALE <i class="fa-solid fa-arrow-right"></i></a></div>
+<div class="announcement sale-announcement" role="region" aria-label="Special offer"><span class="sale-pill">LIMITED-TIME OFFER</span><strong>20% OFF ON ORDERS ABOVE ₹10,000</strong><span>Shop for <b>₹10,000+</b> and save 20%</span><a href="#products">SHOP NOW <i class="fa-solid fa-arrow-right"></i></a></div>
 <header><div class="container header">
 <button class="icon-btn menu" id="menuToggle" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
 <a class="brand" href="#top"><i class="fa-solid fa-n"></i><span>Nexus<em>Shop.</em></span></a>
@@ -115,7 +115,7 @@ let seconds=24*60*60;function tick(){document.getElementById("hours").textConten
 // Theme switcher: remember the visitor's choice and fall back to system preference.
 const themeToggle=document.getElementById("themeToggle");
 const savedTheme=localStorage.getItem("nexusshop-theme");
-const initialTheme=savedTheme||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+const initialTheme=savedTheme||"dark";
 function applyTheme(theme){document.documentElement.dataset.theme=theme;const dark=theme==="dark";themeToggle.innerHTML='<i class="fa-solid '+(dark?"fa-sun":"fa-moon")+'"></i>';themeToggle.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");themeToggle.title=dark?"Switch to light theme":"Switch to dark theme";document.querySelector('meta[name="theme-color"]').content=dark?"#11151b":"#f7f6f2";}
 applyTheme(initialTheme);
 themeToggle.addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";applyTheme(next);localStorage.setItem("nexusshop-theme",next);});
